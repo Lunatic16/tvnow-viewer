@@ -1,0 +1,25 @@
+# Modern Compose spec (no `version` key needed).
+#
+#   docker compose up -d        -> http://localhost:3000
+#   docker compose logs -f      -> follow server output
+#   docker compose down         -> stop
+#
+services:
+  tvnow-viewer:
+    build: .
+    image: tvnow-viewer:latest
+    container_name: tvnow-viewer
+    restart: unless-stopped
+    ports:
+      - "3008:3000"
+    environment:
+      # Event engine tuning (defaults shown)
+      PRE_START_MINUTES: "15"       # minutes before start when an event goes "live"
+      POST_END_GRACE_MINUTES: "30"  # minutes after end an event stays watchable
+      RETENTION_HOURS: "24"         # how long ended events stay in the guide
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3

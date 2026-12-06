@@ -1,0 +1,12 @@
+node_modules
+.zcode-site
+.zcode-site.json
+server.log
+*.log
+*.zip
+*.png
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+README.md

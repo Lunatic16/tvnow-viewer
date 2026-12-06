@@ -1,0 +1,18 @@
+{
+  "name": "tvnow-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TVNOW playlist & EPG engine + web viewer \u2014 175 live channels, M3U/XMLTV, HLS proxy, multiview player",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

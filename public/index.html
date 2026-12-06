@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVNOW Viewer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23e50914'/%3E%3Cpath d='M8 7l9 5-9 5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" defer></script>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="brand"><span class="brand-mark">TV</span>NOW <span class="brand-sub">viewer</span></div>
+  <div class="topbar-actions">
+    <button class="btn ghost" id="btnMultiview" title="Multiview wall"><span class="ico ico-grid"></span>Multiview</button>
+    <button class="btn ghost" id="btnPlaylists" title="Playlists &amp; EPG"><span class="ico ico-list"></span>Playlists</button>
+    <button class="btn ghost icon-only" id="btnCollapse" title="Collapse / expand browsing panel"><span class="ico ico-panel"></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ STAGE (player or multiview) ============ -->
+  <section id="stage">
+
+    <div id="playerWrap">
+      <div id="playerBox">
+        <video id="video" playsinline crossorigin="anonymous"></video>
+
+        <!-- idle / resume -->
+        <div id="idleOverlay" class="overlay">
+          <div class="idle-art"></div>
+          <div class="idle-title">Nothing playing yet</div>
+          <button class="btn primary" id="btnResume" hidden>Resume last channel</button>
+        </div>
+
+        <!-- error -->
+        <div id="errorOverlay" class="overlay" hidden>
+          <div class="err-title">Playback hit a snag</div>
+          <div class="err-detail" id="errDetail">Retrying&hellip;</div>
+          <div class="err-actions">
+            <button class="btn primary" id="btnRetry">Retry now</button>
+            <button class="btn ghost" id="btnDismissErr">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- controls -->
+        <div id="controls" class="controls">
+          <div class="ctrl-row main-row">
+            <button class="cbtn" id="cPrev" title="Previous channel"><span class="ico ico-prev"></span></button>
+            <button class="cbtn" id="cPlay" title="Play / Pause"><span class="ico ico-play"></span></button>
+            <button class="cbtn" id="cNext" title="Next channel"><span class="ico ico-next"></span></button>
+            <button class="cbtn" id="cStop" title="Stop"><span class="ico ico-stop"></span></button>
+            <div class="vol">
+              <button class="cbtn" id="cMute" title="Mute / Unmute"><span class="ico ico-vol"></span></button>
+              <input type="range" id="cVolume" min="0" max="1" step="0.01" value="1">
+            </div>
+            <div class="now-title"><span id="nowMark" class="mark"></span><span id="nowName">—</span>
+              <button class="star" id="favStar" title="Favorite"><span class="ico ico-star"></span></button>
+            </div>
+            <div class="ctrl-spacer"></div>
+            <select class="cselect" id="cSource" title="Source">
+              <option value="proxy">Source: Proxy</option>
+              <option value="direct">Source: Direct</option>
+            </select>
+            <select class="cselect" id="cQuality" title="Quality">
+              <option value="auto">Quality: Auto</option>
+            </select>
+            <button class="cbtn" id="cPip" title="Picture-in-picture"><span class="ico ico-pip"></span></button>
+            <button class="cbtn" id="cFull" title="Fullscreen"><span class="ico ico-full"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MULTIVIEW ============ -->
+    <div id="multiview" hidden>
+      <div class="mv-toolbar">
+        <div class="mv-group">
+          <span class="mv-label">Tiles</span>
+          <button class="btn chip mv-count" data-n="2">2</button>
+          <button class="btn chip mv-count" data-n="4">4</button>
+          <button class="btn chip mv-count" data-n="6">6</button>
+        </div>
+        <div class="mv-group">
+          <span class="mv-label">Layout</span>
+          <button class="btn chip mv-layout" data-layout="grid">Grid</button>
+          <button class="btn chip mv-layout" data-layout="featured">Featured</button>
+        </div>
+        <div class="mv-group">
+          <span class="mv-label">Presets</span>
+          <select class="cselect" id="mvPresetSelect"><option value="">Saved presets&hellip;</option></select>
+          <button class="btn chip" id="mvSavePreset">Save</button>
+          <button class="btn chip" id="mvDelPreset" title="Delete preset">Del</button>
+        </div>
+        <div class="mv-spacer"></div>
+        <button class="btn ghost" id="mvShare"><span class="ico ico-link"></span>Share URL</button>
+        <button class="btn ghost" id="mvExit"><span class="ico ico-x"></span>Exit Multiview</button>
+      </div>
+      <div class="mv-hint">Drag a tile onto another to swap &middot; click a tile to focus it &middot; click a channel row to fill the focused tile</div>
+      <div id="mvGrid" class="mv-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="sidebar">
+    <div class="tabs" id="tabs">
+      <button class="tab" data-tab="channels"><span>24/7</span><span class="badge" id="badge247">0</span></button>
+      <button class="tab" data-tab="events"><span>Events</span><span class="badge live" id="badgeEvents">0</span></button>
+    </div>
+
+    <div class="searchrow">
+      <span class="ico ico-search"></span>
+      <input id="search" type="search" placeholder="Search channels or events — Enter plays first match" autocomplete="off">
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="list" id="list" tabindex="-1"></div>
+  </aside>
+</main>
+
+<!-- ============ PLAYLISTS DIALOG ============ -->
+<div class="modal-backdrop" id="plModal" hidden>
+  <div class="modal" role="dialog" aria-label="Playlists and EPG">
+    <div class="modal-head">
+      <h2>Playlists &amp; EPG</h2>
+      <button class="btn ghost icon-only" id="plClose"><span class="ico ico-x"></span></button>
+    </div>
+    <div class="modal-body">
+      <div class="pl-tabs">
+        <button class="btn chip pl-kind" data-kind="247">24/7</button>
+        <button class="btn chip pl-kind" data-kind="events">Events</button>
+        <button class="btn chip pl-kind" data-kind="all">Combined</button>
+      </div>
+
+      <div class="pl-filters" id="plFilters">
+        <label>Group <select id="plGroup"></select></label>
+        <label>Category <select id="plCategory"></select></label>
+        <label class="chk"><input type="checkbox" id="plLive"> Only live now</label>
+        <label class="chk"><input type="checkbox" id="plEnded"> Include ended</label>
+      </div>
+
+      <div class="pl-row">
+        <input id="plUrl" readonly>
+        <button class="btn primary" id="plCopy">Copy</button>
+        <a class="btn ghost" id="plOpen" target="_blank" rel="noopener">Open</a>
+      </div>
+      <div class="pl-qr"><img id="plQr" alt="Playlist QR code" width="184" height="184"></div>
+
+      <div class="pl-notes">
+        <h3>TiviMate setup</h3>
+        <ol>
+          <li>Add playlist &rarr; <b>Enter URL</b> and paste the M3U link above (24/7 for regular channels, Events for live fixtures, Combined for both).</li>
+          <li>Add EPG &rarr; <b>Enter URL</b> and paste the <code>epg.xml</code> link. Programme start/end times are real, so TiviMate shows live countdowns and progress.</li>
+          <li>Events are computed at request time: an event turns live <span id="plPre"></span> before start and stays listed <span id="plPost"></span> after it ends; ended events are pruned <span id="plRet"></span> later. Refresh the playlist to get the current state.</li>
+          <li>Use the group filters above to generate a trimmed playlist URL (e.g. only Sports, or only live events).</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
