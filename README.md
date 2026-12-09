@@ -18,24 +18,16 @@
 
 ## Screenshots
 
-<div align="center">
-
-**Live player** — real-time video with the event rail alongside
-
-![Live player](docs/screenshot-player.png)
-
-**Multiview wall** — four channels at once, per-tile audio, drag to swap, shareable layouts
-
-![Multiview](docs/screenshot-multiview.png)
-
-**Playlists & EPG dialog** — every playlist URL with a QR code and TiviMate instructions
-
-![Playlists dialog](docs/screenshot-playlists.png)
-
-**Event tracking** — LIVE NOW badges, countdowns for what's starting soon, multi-source fixtures
-
-![Events](docs/screenshot-events.png)
-
+<table>
+  <tr>
+    <td align="center"><b>Live player</b> — real-time video with the event rail alongside<br><img src="docs/screenshot-player.png" alt="Live player" width="100%"></td>
+    <td align="center"><b>Multiview wall</b> — four channels at once, per-tile audio, drag to swap<br><img src="docs/screenshot-multiview.png" alt="Multiview wall" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Playlists &amp; EPG</b> — every playlist URL with a QR code and TiviMate instructions<br><img src="docs/screenshot-playlists.png" alt="Playlists dialog" width="100%"></td>
+    <td align="center"><b>Event tracking</b> — LIVE NOW badges, countdowns, multi-source fixtures<br><img src="docs/screenshot-events.png" alt="Events" width="100%"></td>
+  </tr>
+</table>
 </div>
 
 ## Why this exists
