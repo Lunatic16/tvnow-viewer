@@ -10,11 +10,33 @@
 ![Channels](https://img.shields.io/badge/live%20channels-175-red?labelColor=1a1a1a)
 ![Dependencies](https://img.shields.io/badge/dependencies-2-green?labelColor=1a1a1a)
 
-[Quick start](#-quick-start) · [IPTV setup](#-use-it-in-tivimate--any-iptv-app) · [Endpoints](#-endpoints) · [Troubleshooting](#-troubleshooting)
+[Quick start](#-quick-start) · [Screenshots](#-screenshots) · [IPTV setup](#-use-it-in-tivimate--any-iptv-app) · [Endpoints](#-endpoints) · [Troubleshooting](#-troubleshooting)
 
 </div>
 
 ---
+
+## Screenshots
+
+<div align="center">
+
+**Live player** — real-time video with the event rail alongside
+
+![Live player](docs/screenshot-player.png)
+
+**Multiview wall** — four channels at once, per-tile audio, drag to swap, shareable layouts
+
+![Multiview](docs/screenshot-multiview.png)
+
+**Playlists & EPG dialog** — every playlist URL with a QR code and TiviMate instructions
+
+![Playlists dialog](docs/screenshot-playlists.png)
+
+**Event tracking** — LIVE NOW badges, countdowns for what's starting soon, multi-source fixtures
+
+![Events](docs/screenshot-events.png)
+
+</div>
 
 ## Why this exists
 
@@ -44,7 +66,7 @@ tvnow.st gives you a channel list, an EPG, and HLS streams — but no playlist f
 ### Docker (recommended)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/tvnow-viewer.git
+git clone https://github.com/Lunatic16/tvnow-viewer.git
 cd tvnow-viewer
 docker compose up -d
 ```
